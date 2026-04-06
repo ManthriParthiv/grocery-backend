@@ -2,7 +2,7 @@ require("dotenv").config();
 const express = require("express");
 const mongoose = require("mongoose");
 const cors = require("cors");
-
+const ShopItem = require("./models/Shopitem"); // Adjust the path if necessary
 const app = express();
 
 // Middleware
@@ -12,6 +12,9 @@ app.use(express.json());
 // Routes
 const itemRoutes = require("./routes/items");
 app.use("/api/items", itemRoutes);
+
+const shopRoutes = require("./routes/Shop");
+app.use("/api/shop", shopRoutes);
 
 // MongoDB
 mongoose.connect(process.env.MONGO_URI)
