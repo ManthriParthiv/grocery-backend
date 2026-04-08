@@ -13,7 +13,7 @@ app.use(express.json());
 const itemRoutes = require("./routes/items");
 app.use("/api/items", itemRoutes);
 
-const shopRoutes = require("./routes/shop"); 
+const shopRoutes = require("./routes/Shop"); 
 app.use("/api/shop", shopRoutes);
 
 // MongoDB
