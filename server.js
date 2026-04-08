@@ -2,7 +2,6 @@ require("dotenv").config();
 const express = require("express");
 const mongoose = require("mongoose");
 const cors = require("cors");
-const ShopItem = require("./models/Shopitem"); // Adjust the path if necessary
 const app = express();
 
 // Middleware
@@ -10,10 +9,11 @@ app.use(cors());
 app.use(express.json());
 
 // Routes
+// ⚠️ IMPORTANT: Ensure your actual files are named exactly "items.js" and "shop.js"
 const itemRoutes = require("./routes/items");
 app.use("/api/items", itemRoutes);
 
-const shopRoutes = require("./routes/Shop");
+const shopRoutes = require("./routes/shop"); 
 app.use("/api/shop", shopRoutes);
 
 // MongoDB
@@ -24,10 +24,10 @@ mongoose.connect(process.env.MONGO_URI)
     console.error(err.message);
   });
 
-console.log("URI:", process.env.MONGO_URI);
+// Serverless Configuration
+if (process.env.NODE_ENV !== 'production') {
+  const PORT = process.env.PORT || 5000;
+  app.listen(PORT, () => console.log(`Local server running on port ${PORT}`));
+}
 
-// Server
-const PORT = process.env.PORT || 5000;
-app.listen(PORT, () => {
-  console.log(`Server running on port ${PORT}`);
-});
+module.exports = app;
